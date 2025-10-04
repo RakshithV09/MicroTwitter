@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Twitter Style Application
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center mt-4">Welcome To Twitter Style Application</h1>
+
+{# show whether this is create or edit #}
+<h2 class="mt-3">
+  {% if form.instance.pk %}
+    Edit Tweet
+  {% else %}
+    Create Tweet
+  {% endif %}
+</h2>
+
+{# put the form OUTSIDE the h2 (avoid nesting block elements inside headings) #}
+<form method="post" enctype="multipart/form-data" class="form mt-2" novalidate>
+  {% csrf_token %}
+
+  {# show non-field errors (if any) #}
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+
+  {# render fields (keeps it simple; you can replace with custom markup per-field) #}
+  {{ form.as_p }}
+
+  <button class="btn btn-warning" type="submit">Submit</button>
+  <a href="{% url 'tweet_list' %}" class="btn btn-link">Back to Tweet List</a>
+</form>
+
+{# debug helper: logs whether the csrf hidden input exists and prints a short prefix #}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tokenEl = document.querySelector('input[name="csrfmiddlewaretoken"]');
+  console.log('CSRF input present?', !!tokenEl);
+  if (tokenEl) console.log('CSRF token (prefix):', tokenEl.value.slice(0, 10), '...');
+});
+</script>
+{% endblock %}
